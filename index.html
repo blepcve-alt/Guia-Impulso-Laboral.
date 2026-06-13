@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impulso Laboral — Guía del Participante</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5efe6;color:#2c2c2a;font-size:15px}
+.app{max-width:700px;margin:0 auto;padding:0 0 80px}
+.header{background:#085041;padding:20px 20px 0;position:sticky;top:0;z-index:100}
+.header-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo-mark{width:36px;height:36px;flex-shrink:0}
+.prog-name{font-size:17px;font-weight:600;color:#9FE1CB;line-height:1.2}
+.prog-sub{font-size:12px;color:#5DCAA5;margin-top:2px}
+.name-pill{background:#0F6E56;border:1px solid #1D9E75;border-radius:20px;padding:4px 14px;font-size:13px;color:#9FE1CB;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{background:transparent;border:none;border-bottom:3px solid transparent;padding:10px 14px;font-size:13px;font-weight:500;color:#5DCAA5;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s}
+.tab-btn.active{color:#fff;border-bottom-color:#4db6ac}
+.tab-btn.done{color:#9FE1CB}
+.tab-btn.done::after{content:'✓';margin-left:4px;font-size:11px}
+.content{padding:16px}
+.unit{display:none}
+.unit.active{display:block}
+.unit-header{background:#085041;border-radius:12px;padding:20px;margin-bottom:16px;color:#fff}
+.unit-badge{font-size:11px;color:#9FE1CB;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.unit-title{font-size:22px;font-weight:600;color:#fff;margin-bottom:6px}
+.unit-desc{font-size:13px;color:#9FE1CB;line-height:1.5}
+.section{background:#fff;border-radius:12px;border:0.5px solid #D3D1C7;margin-bottom:12px;overflow:hidden}
+.section-head{background:#f1efe8;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.section-head i{font-size:18px;color:#0F6E56}
+.section-title{font-size:14px;font-weight:500;color:#2c2c2a;flex:1}
+.section-chevron{font-size:16px;color:#888780;transition:transform .2s}
+.section-chevron.open{transform:rotate(180deg)}
+.section-body{padding:16px;display:none}
+.section-body.open{display:block}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:500;color:#444441;margin-bottom:6px}
+.field textarea{width:100%;border:0.5px solid #D3D1C7;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;min-height:80px;background:#fff;color:#2c2c2a;line-height:1.6;transition:border-color .2s}
+.field textarea:focus{outline:none;border-color:#0F6E56}
+.field input[type=text]{width:100%;border:0.5px solid #D3D1C7;border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit;background:#fff;color:#2c2c2a;transition:border-color .2s}
+.field input[type=text]:focus{outline:none;border-color:#0F6E56}
+.hint{font-size:12px;color:#888780;margin-top:4px;line-height:1.4}
+.scale-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.scale-label{font-size:13px;color:#444441;flex:1;min-width:160px}
+.scale-btns{display:flex;gap:4px}
+.scale-btn{width:36px;height:36px;border-radius:50%;border:1.5px solid #D3D1C7;background:#fff;font-size:13px;font-weight:500;color:#888780;cursor:pointer;transition:all .2s}
+.scale-btn.sel{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.foda-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foda-card{border-radius:8px;padding:12px;border:0.5px solid}
+.foda-f{background:#E1F5EE;border-color:#9FE1CB}
+.foda-d{background:#EEEDFE;border-color:#CECBF6}
+.foda-o{background:#E6F1FB;border-color:#B5D4F4}
+.foda-a{background:#FAEEDA;border-color:#FAC775}
+.foda-title{font-size:12px;font-weight:600;margin-bottom:6px;letter-spacing:.03em}
+.foda-f .foda-title{color:#085041}
+.foda-d .foda-title{color:#3C3489}
+.foda-o .foda-title{color:#0C447C}
+.foda-a .foda-title{color:#633806}
+.foda-card textarea{min-height:90px;background:rgba(255,255,255,.7)}
+.motivador-grid{display:flex;flex-direction:column;gap:8px}
+.mot-row{display:flex;align-items:center;gap:10px}
+.mot-name{font-size:13px;color:#2c2c2a;flex:1;min-width:150px}
+.mot-type{font-size:11px;color:#888780;width:70px;flex-shrink:0}
+.save-bar{position:fixed;bottom:0;left:0;right:0;background:#085041;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;z-index:200}
+.save-status{font-size:13px;color:#9FE1CB}
+.save-btn{background:#4db6ac;border:none;border-radius:8px;padding:8px 20px;font-size:14px;font-weight:500;color:#085041;cursor:pointer}
+.save-btn:active{opacity:.8}
+.progress-bar{background:#0F6E56;height:3px;border-radius:2px;margin-bottom:8px;transition:width .5s}
+.pvu-formula{background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:8px;padding:14px;margin-bottom:16px}
+.pvu-formula p{font-size:13px;color:#085041;line-height:1.6;font-style:italic}
+.checklist-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid #f1efe8}
+.checklist-item:last-child{border-bottom:none}
+.checklist-item input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:#0F6E56;flex-shrink:0;cursor:pointer}
+.checklist-item label{font-size:14px;color:#2c2c2a;line-height:1.5;cursor:pointer}
+.star-row{display:flex;gap:8px;flex-wrap:wrap}
+.star-card{flex:1;min-width:140px;background:#f1efe8;border-radius:8px;padding:12px}
+.star-card h4{font-size:11px;font-weight:600;color:#0F6E56;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.star-card textarea{min-height:80px;background:#fff}
+.plan-table{width:100%;border-collapse:collapse}
+.plan-table th{background:#085041;color:#9FE1CB;font-size:12px;font-weight:500;padding:8px 10px;text-align:left}
+.plan-table td{padding:6px 10px;border-bottom:0.5px solid #D3D1C7;vertical-align:top}
+.plan-table tr:last-child td{border-bottom:none}
+.plan-table td:first-child{font-size:12px;font-weight:500;color:#0F6E56;white-space:nowrap;width:80px}
+.plan-table td input{width:100%;border:none;background:transparent;font-size:13px;color:#2c2c2a;font-family:inherit;padding:2px 0}
+.plan-table td input:focus{outline:none;border-bottom:1px solid #0F6E56}
+.name-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:center;justify-content:center}
+.name-modal.open{display:flex}
+.name-box{background:#fff;border-radius:12px;padding:24px;width:90%;max-width:360px}
+.name-box h3{font-size:16px;font-weight:600;margin-bottom:12px;color:#085041}
+.name-box input{width:100%;border:1px solid #D3D1C7;border-radius:8px;padding:10px 14px;font-size:15px;margin-bottom:12px}
+.name-box input:focus{outline:none;border-color:#0F6E56}
+.name-box button{width:100%;background:#085041;color:#fff;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:500;cursor:pointer}
+@media(max-width:500px){.foda-grid{grid-template-columns:1fr}.scale-label{min-width:120px}}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/tabler-icons.min.css">
+
+<div class="app">
+
+<div class="name-modal" id="nameModal">
+  <div class="name-box">
+    <h3>¿Cuál es tu nombre?</h3>
+    <input type="text" id="nameInput" placeholder="Tu nombre completo" maxlength="60">
+    <button onclick="saveName()">Comenzar</button>
+  </div>
+</div>
+
+<div class="header">
+  <div class="header-top">
+    <svg class="logo-mark" viewBox="0 0 36 36" fill="none">
+      <circle cx="17" cy="11" r="4" fill="#7b5ea7"/>
+      <rect x="7" y="17" width="16" height="3" rx="1.5" fill="#4db6ac"/>
+      <rect x="5" y="22" width="18" height="3" rx="1.5" fill="#4db6ac"/>
+      <rect x="3" y="27" width="20" height="3" rx="1.5" fill="#4db6ac"/>
+      <polygon points="26,4 29,10 23,10" fill="#4db6ac"/>
+    </svg>
+    <div style="flex:1">
+      <div class="prog-name">Impulso Laboral</div>
+      <div class="prog-sub">Red de Apoyo y Empleabilidad</div>
+    </div>
+    <div class="name-pill" id="namePill" onclick="document.getElementById('nameModal').classList.add('open')">Mi nombre</div>
+  </div>
+  <div class="progress-bar" id="progressBar" style="width:16%"></div>
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" onclick="goTo(0)" data-unit="0">U1</button>
+    <button class="tab-btn" onclick="goTo(1)" data-unit="1">U2</button>
+    <button class="tab-btn" onclick="goTo(2)" data-unit="2">U3</button>
+    <button class="tab-btn" onclick="goTo(3)" data-unit="3">U4</button>
+    <button class="tab-btn" onclick="goTo(4)" data-unit="4">U5</button>
+    <button class="tab-btn" onclick="goTo(5)" data-unit="5">U6</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══ UNIDAD 1 ══ -->
+<div class="unit active" id="unit-0">
+  <div class="unit-header">
+    <div class="unit-badge">Sesión 1 de 6</div>
+    <div class="unit-title">Autoconocimiento y motivación</div>
+    <div class="unit-desc">¿Qué te ha movido siempre? Identifica tus motivadores y construye tu propuesta de valor.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-heart" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Motivadores profesionales</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:13px;color:#444441;margin-bottom:14px;line-height:1.6">Piensa en toda tu trayectoria laboral. Califica cada motivador del 1 al 5 según cuánto ha pesado en tus decisiones profesionales a lo largo del tiempo.</p>
+      <div class="motivador-grid">
+        <div style="font-size:11px;font-weight:600;color:#0F6E56;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px">Motivadores intrínsecos</div>
+        <div class="mot-row" id="mot-pasion">
+          <span class="mot-name">Pasión por el trabajo</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-pasion',1)">1</button><button class="scale-btn" onclick="setScale('mot-pasion',2)">2</button><button class="scale-btn" onclick="setScale('mot-pasion',3)">3</button><button class="scale-btn" onclick="setScale('mot-pasion',4)">4</button><button class="scale-btn" onclick="setScale('mot-pasion',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-proposito">
+          <span class="mot-name">Sentido de propósito</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-proposito',1)">1</button><button class="scale-btn" onclick="setScale('mot-proposito',2)">2</button><button class="scale-btn" onclick="setScale('mot-proposito',3)">3</button><button class="scale-btn" onclick="setScale('mot-proposito',4)">4</button><button class="scale-btn" onclick="setScale('mot-proposito',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-crecimiento">
+          <span class="mot-name">Crecimiento personal</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-crecimiento',1)">1</button><button class="scale-btn" onclick="setScale('mot-crecimiento',2)">2</button><button class="scale-btn" onclick="setScale('mot-crecimiento',3)">3</button><button class="scale-btn" onclick="setScale('mot-crecimiento',4)">4</button><button class="scale-btn" onclick="setScale('mot-crecimiento',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-autonomia">
+          <span class="mot-name">Autonomía y creatividad</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-autonomia',1)">1</button><button class="scale-btn" onclick="setScale('mot-autonomia',2)">2</button><button class="scale-btn" onclick="setScale('mot-autonomia',3)">3</button><button class="scale-btn" onclick="setScale('mot-autonomia',4)">4</button><button class="scale-btn" onclick="setScale('mot-autonomia',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-logro">
+          <span class="mot-name">Sensación de logro</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-logro',1)">1</button><button class="scale-btn" onclick="setScale('mot-logro',2)">2</button><button class="scale-btn" onclick="setScale('mot-logro',3)">3</button><button class="scale-btn" onclick="setScale('mot-logro',4)">4</button><button class="scale-btn" onclick="setScale('mot-logro',5)">5</button></div>
+        </div>
+        <div style="font-size:11px;font-weight:600;color:#3C3489;letter-spacing:.05em;text-transform:uppercase;margin:10px 0 4px">Motivadores extrínsecos</div>
+        <div class="mot-row" id="mot-salario">
+          <span class="mot-name">Salario y beneficios</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-salario',1)">1</button><button class="scale-btn" onclick="setScale('mot-salario',2)">2</button><button class="scale-btn" onclick="setScale('mot-salario',3)">3</button><button class="scale-btn" onclick="setScale('mot-salario',4)">4</button><button class="scale-btn" onclick="setScale('mot-salario',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-estatus">
+          <span class="mot-name">Título y estatus</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-estatus',1)">1</button><button class="scale-btn" onclick="setScale('mot-estatus',2)">2</button><button class="scale-btn" onclick="setScale('mot-estatus',3)">3</button><button class="scale-btn" onclick="setScale('mot-estatus',4)">4</button><button class="scale-btn" onclick="setScale('mot-estatus',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-reconocimiento">
+          <span class="mot-name">Reconocimiento</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-reconocimiento',1)">1</button><button class="scale-btn" onclick="setScale('mot-reconocimiento',2)">2</button><button class="scale-btn" onclick="setScale('mot-reconocimiento',3)">3</button><button class="scale-btn" onclick="setScale('mot-reconocimiento',4)">4</button><button class="scale-btn" onclick="setScale('mot-reconocimiento',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-seguridad">
+          <span class="mot-name">Seguridad laboral</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-seguridad',1)">1</button><button class="scale-btn" onclick="setScale('mot-seguridad',2)">2</button><button class="scale-btn" onclick="setScale('mot-seguridad',3)">3</button><button class="scale-btn" onclick="setScale('mot-seguridad',4)">4</button><button class="scale-btn" onclick="setScale('mot-seguridad',5)">5</button></div>
+        </div>
+        <div class="mot-row" id="mot-beneficios">
+          <span class="mot-name">Beneficios laborales</span>
+          <div class="scale-btns"><button class="scale-btn" onclick="setScale('mot-beneficios',1)">1</button><button class="scale-btn" onclick="setScale('mot-beneficios',2)">2</button><button class="scale-btn" onclick="setScale('mot-beneficios',3)">3</button><button class="scale-btn" onclick="setScale('mot-beneficios',4)">4</button><button class="scale-btn" onclick="setScale('mot-beneficios',5)">5</button></div></div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:16px">
+        <label>Mis 3 motivadores más importantes a lo largo de mi vida profesional</label>
+        <textarea id="u1_top3" placeholder="Escríbelos aquí..." rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label>¿Qué descubrí al mirar mi trayectoria completa?</label>
+        <textarea id="u1_descubrimiento" placeholder="¿Algo que no habías notado antes?..." rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-map" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mi análisis FODA personal</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:#444441;margin-bottom:14px;line-height:1.6">Este es un mapa tuyo, no un examen. Completa cada cuadrante pensando en toda tu historia profesional.</p>
+      <div class="foda-grid">
+        <div class="foda-card foda-f">
+          <div class="foda-title">FORTALEZAS</div>
+          <p style="font-size:11px;color:#085041;margin-bottom:6px">¿En qué destacas? ¿Qué te diferencia?</p>
+          <textarea class="field" id="u1_fortalezas" placeholder="Al menos 2 elementos..." rows="4"></textarea>
+        </div>
+        <div class="foda-card foda-d">
+          <div class="foda-title">DEBILIDADES</div>
+          <p style="font-size:11px;color:#3C3489;margin-bottom:6px">¿Qué quieres fortalecer en el próximo capítulo?</p>
+          <textarea class="field" id="u1_debilidades" placeholder="Al menos 2 elementos..." rows="4"></textarea>
+        </div>
+        <div class="foda-card foda-o">
+          <div class="foda-title">OPORTUNIDADES</div>
+          <p style="font-size:11px;color:#0C447C;margin-bottom:6px">¿Qué del mercado juega a tu favor hoy?</p>
+          <textarea class="field" id="u1_oportunidades" placeholder="Al menos 2 elementos..." rows="4"></textarea>
+        </div>
+        <div class="foda-card foda-a">
+          <div class="foda-title">AMENAZAS</div>
+          <p style="font-size:11px;color:#633806;margin-bottom:6px">¿Qué obstáculos externos enfrentas?</p>
+          <textarea class="field" id="u1_amenazas" placeholder="Al menos 2 elementos..." rows="4"></textarea>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label>La fortaleza que más define quién soy profesionalmente</label>
+        <input type="text" id="u1_fortalezan1" placeholder="Una frase concreta...">
+      </div>
+      <div class="field">
+        <label>El área que quiero fortalecer para el próximo capítulo de mi carrera</label>
+        <input type="text" id="u1_mejora" placeholder="Una frase concreta...">
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-star" aria-hidden="true"></i>
+      <span class="section-title">Actividad 3 — Mi Propuesta de Valor Única (PVU)</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="pvu-formula">
+        <p>"Soy [rol o perfil] con [fortaleza principal]. Ayudo a [tipo de empresa] a [resultado o impacto que he generado o puedo generar]."</p>
+      </div>
+      <div class="field"><label>Mi rol o perfil profesional</label><input type="text" id="u1_pvu_rol" placeholder="Ej: coordinadora administrativa, técnica en..."></div>
+      <div class="field"><label>Mi fortaleza principal</label><input type="text" id="u1_pvu_fortaleza" placeholder="Lo que me distingue..."></div>
+      <div class="field"><label>Tipo de empresa u organización a la que ayudo</label><input type="text" id="u1_pvu_empresa" placeholder="Ej: empresas del sector educación..."></div>
+      <div class="field"><label>El resultado o impacto que he generado (o puedo generar)</label><textarea id="u1_pvu_impacto" rows="2" placeholder="Ej: funcionar con orden y eficiencia..."></textarea></div>
+      <div class="field">
+        <label>Mi PVU completa (borrador)</label>
+        <textarea id="u1_pvu_completa" rows="4" placeholder="Escríbela completa aquí — es un borrador vivo que iremos refinando..."></textarea>
+        <span class="hint">¿Suena como tú? ¿Podrías decirla con confianza en 30 segundos?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span class="section-title">Tarea para la Sesión 2</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="checklist-item"><input type="checkbox" id="t1_1"><label for="t1_1">Agrega 2 elementos nuevos a tu FODA pensando en tu trayectoria completa</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t1_2"><label for="t1_2">Pide 3 fortalezas a alguien que te conozca bien — pueden sorprenderte</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t1_3"><label for="t1_3">Trae 2 ofertas laborales reales del tipo de rol que te interesa a la Sesión 2</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UNIDAD 2 ══ -->
+<div class="unit" id="unit-1">
+  <div class="unit-header" style="background:#3d2e5c">
+    <div class="unit-badge">Sesión 2 de 6</div>
+    <div class="unit-title">Investigación y planificación</div>
+    <div class="unit-desc">Del autoconocimiento al mercado: explora rutas profesionales con criterio y datos reales.</div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Análisis comparativo de 3 ofertas</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <div class="field"><label>Rol analizado</label><input type="text" id="u2_rol" placeholder="Ej: Asistente de Recursos Humanos..."></div>
+      <div class="field"><label>Palabras clave que se repiten en las 3 ofertas</label><textarea id="u2_keywords" rows="3" placeholder="Lista las palabras técnicas que aparecen en casi todas las ofertas..."></textarea></div>
+      <div class="field"><label>Los 3 requisitos presentes en todas las ofertas (los más críticos)</label><textarea id="u2_requisitos" rows="3" placeholder="Lo que TODAS las empresas piden..."></textarea></div>
+      <div class="field"><label>Mi brecha principal: algo que piden y que aún no tengo</label><textarea id="u2_brecha" rows="2" placeholder="Sé honesta..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-arrows-right-left" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mis roles adyacentes</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:#444441;margin-bottom:14px;line-height:1.6">Pon tu cargo actual al centro. ¿Qué roles usan habilidades similares y requieren formación adicional mínima?</p>
+      <div class="field"><label>Mi cargo actual (o más reciente)</label><input type="text" id="u2_cargo_actual"></div>
+      <div class="field"><label>Rol adyacente 1 y habilidad que comparte</label><textarea id="u2_adj1" rows="2"></textarea></div>
+      <div class="field"><label>Rol adyacente 2 y habilidad que comparte</label><textarea id="u2_adj2" rows="2"></textarea></div>
+      <div class="field"><label>Rol adyacente 3 y qué necesitaría aprender</label><textarea id="u2_adj3" rows="2"></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-message-circle" aria-hidden="true"></i>
+      <span class="section-title">Actividad 3 — Entrevista informativa</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="field"><label>Perfil de la persona que entrevisté (rol y empresa)</label><input type="text" id="u2_entrevistado"></div>
+      <div class="field"><label>Lo más valioso que aprendí de la conversación</label><textarea id="u2_aprendizaje" rows="3"></textarea></div>
+      <div class="field"><label>¿Detecté alguna luz verde (oportunidad real)?</label><textarea id="u2_luz_verde" rows="2" placeholder="Frases o señales que indicaron demanda..."></textarea></div>
+      <div class="field"><label>¿Detecté alguna señal de alerta?</label><textarea id="u2_alerta" rows="2" placeholder="Algo que me hizo pensar que puede ser difícil entrar..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span class="section-title">Tarea para la Sesión 3</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="checklist-item"><input type="checkbox" id="t2_1"><label for="t2_1">Trae tu CV actual a la Sesión 3 (en papel o digital)</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t2_2"><label for="t2_2">Autocalifícate del 1 al 5 en las 5 habilidades clave que identificaste hoy</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t2_3"><label for="t2_3">Opcional: busca en LinkedIn a 1 persona que hizo una transición parecida a la que te interesa</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UNIDAD 3 ══ -->
+<div class="unit" id="unit-2">
+  <div class="unit-header" style="background:#633806">
+    <div class="unit-badge">Sesión 3 de 6</div>
+    <div class="unit-title">CV, LinkedIn y marca personal</div>
+    <div class="unit-desc">Tu presencia habla antes de que tú hables. Preséntate con estrategia y habla el idioma del mercado.</div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-file-text" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Reescritura de logros con métricas</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <div class="pvu-formula"><p>Fórmula: VERBO DE ACCIÓN + CONTEXTO + RESULTADO CUANTIFICADO</p></div>
+      <div class="field"><label>Responsabilidad real 1 (como la tengo en el CV hoy)</label><input type="text" id="u3_antes1"></div>
+      <div class="field"><label>Versión mejorada con métrica</label><textarea id="u3_despues1" rows="2" placeholder="Ej: Gestioné el onboarding de 40 clientes, reduciendo el tiempo de activación un 40%..."></textarea></div>
+      <div class="field"><label>Responsabilidad real 2 (como la tengo en el CV hoy)</label><input type="text" id="u3_antes2"></div>
+      <div class="field"><label>Versión mejorada con métrica</label><textarea id="u3_despues2" rows="2"></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-brand-linkedin" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mi titular de LinkedIn</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:#444441;margin-bottom:14px">Fórmula: Cargo | Habilidad 1 | Habilidad 2 | Ciudad</p>
+      <div class="field"><label>Mi titular actual</label><input type="text" id="u3_titular_actual"></div>
+      <div class="field"><label>Mi nuevo titular (con palabras clave del sector)</label><input type="text" id="u3_titular_nuevo" placeholder="Ej: Asistente de RR.HH. | Gestión de contratos | Nóminas | Santiago"></div>
+      <div class="field"><label>Mi resumen / Acerca de (primera persona, usa tu PVU)</label><textarea id="u3_resumen" rows="5" placeholder="Escribe en primera persona. Empieza con lo que eres, sigue con lo que haces y termina con lo que buscas..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-star" aria-hidden="true"></i>
+      <span class="section-title">Actividad 3 — Mi PVU refinada</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:#444441;margin-bottom:12px;line-height:1.6">Revisa tu PVU de la Sesión 1 con lo nuevo que sabes hoy. ¿Incluye una fortaleza específica, define a quién ayudas y menciona un resultado concreto?</p>
+      <div class="field"><label>Mi PVU versión actualizada (integra U1 + U2 + U3)</label><textarea id="u3_pvu_v2" rows="5" placeholder="Esta versión ya está lista para LinkedIn y para la entrevista..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span class="section-title">Tarea para la Sesión 4</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="checklist-item"><input type="checkbox" id="t3_1"><label for="t3_1">Adapta tu CV a una oferta real: incorpora al menos 3 palabras clave y reescribe 2 logros con métricas</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t3_2"><label for="t3_2">Actualiza tu titular de LinkedIn con la fórmula de hoy</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t3_3"><label for="t3_3">Practica decir tu PVU en voz alta hasta que salga natural en 30 segundos</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t3_4"><label for="t3_4">Trae un logro del que estés orgullosa a la Sesión 4</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UNIDAD 4 ══ -->
+<div class="unit" id="unit-3">
+  <div class="unit-header" style="background:#712b13">
+    <div class="unit-badge">Sesión 4 de 6</div>
+    <div class="unit-title">Entrevistas y método STAR</div>
+    <div class="unit-desc">Estructura tus respuestas, maneja preguntas difíciles y llega con tus propias preguntas.</div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-stars" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Mis respuestas STAR</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:13px;color:#444441;margin-bottom:14px;line-height:1.6">STAR: Situación → Tarea → Acción → Resultado. Prepara al menos 2 respuestas concretas.</p>
+      <div style="background:#FAECE7;border-radius:8px;padding:14px;margin-bottom:16px">
+        <div style="font-size:12px;font-weight:600;color:#712b13;margin-bottom:10px">Respuesta STAR 1</div>
+        <div class="field"><label>Pregunta que respondo</label><input type="text" id="u4_pregunta1" placeholder="Ej: Cuéntame una vez que resolviste un problema bajo presión..."></div>
+        <div class="star-row">
+          <div class="star-card"><h4>S — Situación</h4><textarea id="u4_s1" placeholder="Contexto breve..." rows="3"></textarea></div>
+          <div class="star-card"><h4>T — Tarea</h4><textarea id="u4_t1" placeholder="Tu rol específico..." rows="3"></textarea></div>
+        </div>
+        <div class="star-row" style="margin-top:8px">
+          <div class="star-card"><h4>A — Acción</h4><textarea id="u4_a1" placeholder="Lo que TÚ hiciste..." rows="3"></textarea></div>
+          <div class="star-card"><h4>R — Resultado</h4><textarea id="u4_r1" placeholder="Impacto medible..." rows="3"></textarea></div>
+        </div>
+      </div>
+      <div style="background:#FAECE7;border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:600;color:#712b13;margin-bottom:10px">Respuesta STAR 2</div>
+        <div class="field"><label>Pregunta que respondo</label><input type="text" id="u4_pregunta2"></div>
+        <div class="star-row">
+          <div class="star-card"><h4>S — Situación</h4><textarea id="u4_s2" rows="3"></textarea></div>
+          <div class="star-card"><h4>T — Tarea</h4><textarea id="u4_t2" rows="3"></textarea></div>
+        </div>
+        <div class="star-row" style="margin-top:8px">
+          <div class="star-card"><h4>A — Acción</h4><textarea id="u4_a2" rows="3"></textarea></div>
+          <div class="star-card"><h4>R — Resultado</h4><textarea id="u4_r2" rows="3"></textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-question-mark" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mis preguntas al entrevistador</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <p style="font-size:13px;color:#444441;margin-bottom:12px">Tus preguntas demuestran preparación. Prepara al menos 3.</p>
+      <div class="field"><label>Pregunta 1</label><input type="text" id="u4_q1" placeholder="Ej: ¿Cuántos proyectos manejaría en este rol?"></div>
+      <div class="field"><label>Pregunta 2</label><input type="text" id="u4_q2"></div>
+      <div class="field"><label>Pregunta 3</label><input type="text" id="u4_q3"></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span class="section-title">Tarea para la Sesión 5</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="checklist-item"><input type="checkbox" id="t4_1"><label for="t4_1">Practica tus 2 respuestas STAR en voz alta (grábate si puedes)</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t4_2"><label for="t4_2">Investiga el rango salarial del rol que te interesa en 2 fuentes</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t4_3"><label for="t4_3">Identifica 3 personas de tu red a contactar para la Sesión 5</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UNIDAD 5 ══ -->
+<div class="unit" id="unit-4">
+  <div class="unit-header" style="background:#0c447c">
+    <div class="unit-badge">Sesión 5 de 6</div>
+    <div class="unit-title">Networking y portafolio</div>
+    <div class="unit-desc">Construye relaciones genuinas y demuestra tus habilidades con evidencia concreta.</div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-users" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Mapa de red de contactos</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <table class="plan-table" style="margin-bottom:12px">
+        <thead><tr><th>Nombre</th><th>Cargo / empresa</th><th>Tipo</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><input type="text" id="u5_c1_nombre" style="min-width:80px"></td>
+            <td><input type="text" id="u5_c1_cargo" style="min-width:100px"></td>
+            <td><input type="text" id="u5_c1_tipo" placeholder="C/P/N" style="width:40px"></td>
+            <td><input type="text" id="u5_c1_prior" placeholder="A/M/B" style="width:40px"></td>
+          </tr>
+          <tr>
+            <td><input type="text" id="u5_c2_nombre" style="min-width:80px"></td>
+            <td><input type="text" id="u5_c2_cargo" style="min-width:100px"></td>
+            <td><input type="text" id="u5_c2_tipo" placeholder="C/P/N" style="width:40px"></td>
+            <td><input type="text" id="u5_c2_prior" placeholder="A/M/B" style="width:40px"></td>
+          </tr>
+          <tr>
+            <td><input type="text" id="u5_c3_nombre" style="min-width:80px"></td>
+            <td><input type="text" id="u5_c3_cargo" style="min-width:100px"></td>
+            <td><input type="text" id="u5_c3_tipo" placeholder="C/P/N" style="width:40px"></td>
+            <td><input type="text" id="u5_c3_prior" placeholder="A/M/B" style="width:40px"></td>
+          </tr>
+          <tr>
+            <td><input type="text" id="u5_c4_nombre" style="min-width:80px"></td>
+            <td><input type="text" id="u5_c4_cargo" style="min-width:100px"></td>
+            <td><input type="text" id="u5_c4_tipo" placeholder="C/P/N" style="width:40px"></td>
+            <td><input type="text" id="u5_c4_prior" placeholder="A/M/B" style="width:40px"></td>
+          </tr>
+          <tr>
+            <td><input type="text" id="u5_c5_nombre" style="min-width:80px"></td>
+            <td><input type="text" id="u5_c5_cargo" style="min-width:100px"></td>
+            <td><input type="text" id="u5_c5_tipo" placeholder="C/P/N" style="width:40px"></td>
+            <td><input type="text" id="u5_c5_prior" placeholder="A/M/B" style="width:40px"></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:11px;color:#888780">Tipo: C = Cercano · P = Profesional · N = Nuevo por conocer &nbsp;|&nbsp; Prioridad: A = Alta · M = Media · B = Baja</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-mail" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mi primer mensaje de networking</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="field"><label>Persona a contactar (nombre y perfil)</label><input type="text" id="u5_contacto"></div>
+      <div class="field"><label>Mi mensaje (máx. 5 líneas — referencia específica + propósito + llamada a la acción)</label><textarea id="u5_mensaje" rows="6" placeholder="Hola [nombre], vi que..."></textarea></div>
+      <div class="field"><label>Retroalimentación de mi pareja: ¿lo respondería? ¿Por qué?</label><textarea id="u5_feedback" rows="3"></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-folder" aria-hidden="true"></i>
+      <span class="section-title">Actividad 3 — Mi portafolio profesional</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="field"><label>El logro del que estoy más orgullosa (puede ser pequeño)</label><textarea id="u5_logro" rows="3"></textarea></div>
+      <div class="field"><label>¿Cómo lo documentaría o evidenciaría? (fotos, números, referencias)</label><textarea id="u5_evidencia" rows="3"></textarea></div>
+      <div class="field"><label>Formato de portafolio más adecuado para mi perfil</label><input type="text" id="u5_formato" placeholder="Ej: LinkedIn, PDF con casos, GitHub, carpeta de proyectos..."></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <span class="section-title">Tarea para la Sesión 6</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="checklist-item"><input type="checkbox" id="t5_1"><label for="t5_1">Envía el mensaje de networking que redactamos hoy</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t5_2"><label for="t5_2">Investiga el rango salarial del rol en 2 fuentes (LinkedIn Salary, Glassdoor, Indeed)</label></div>
+      <div class="checklist-item"><input type="checkbox" id="t5_3"><label for="t5_3">Comienza a documentar 1 logro para tu portafolio</label></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ UNIDAD 6 ══ -->
+<div class="unit" id="unit-5">
+  <div class="unit-header" style="background:#27500a">
+    <div class="unit-badge">Sesión 6 de 6</div>
+    <div class="unit-title">Negociación y plan de acción</div>
+    <div class="unit-desc">Transforma tu narrativa, negocia con datos y cierra con un plan real para los próximos 30 días.</div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-refresh" aria-hidden="true"></i>
+      <span class="section-title">Actividad 1 — Reencuadre de mi narrativa</span>
+      <i class="ti ti-chevron-down section-chevron open" aria-hidden="true"></i>
+    </div>
+    <div class="section-body open">
+      <div class="field"><label>La situación que quiero reencuadrar (cuéntala como la dirías sin preparación)</label><textarea id="u6_situacion" rows="3" placeholder="Ej: brecha de empleo, cambio de rubro, sobrecualificación..."></textarea></div>
+      <div class="field"><label>Tipo de reencuadre que aplica</label><input type="text" id="u6_tipo" placeholder="1: Aprendizaje  /  2: Decisión estratégica  /  3: Valor adicional"></div>
+      <div class="field"><label>Mi versión reencuadrada (mismos hechos, enfoque diferente)</label><textarea id="u6_reencuadre" rows="4" placeholder="Empieza con: 'Durante ese período...' o 'Esa transición fue...'"></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-cash" aria-hidden="true"></i>
+      <span class="section-title">Actividad 2 — Mi estrategia de negociación salarial</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="field"><label>Rango de mercado investigado (fuentes)</label><input type="text" id="u6_rango" placeholder="Ej: $900.000–$1.400.000 líquidos (LinkedIn Salary, Glassdoor)"></div>
+      <div class="field"><label>Mi número ancla (lo que pediré para abrir)</label><input type="text" id="u6_ancla"></div>
+      <div class="field"><label>Mi número de reserva (mínimo aceptable — no lo digo primero)</label><input type="text" id="u6_reserva"></div>
+      <div class="field"><label>Mi respuesta preparada para cuando recibo la oferta</label><textarea id="u6_respuesta" rows="3" placeholder="Ej: 'Gracias, lo valoro. Basándome en mi experiencia y el mercado, esperaba...'"></textarea></div>
+      <div class="field"><label>Si no hay flexibilidad en sueldo, ¿qué pediría en beneficios?</label><textarea id="u6_beneficios" rows="2" placeholder="Ej: días adicionales, teletrabajo, bono, desarrollo profesional..."></textarea></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-calendar" aria-hidden="true"></i>
+      <span class="section-title">Actividad 3 — Mi plan de acción: próximos 30 días</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <table class="plan-table">
+        <thead><tr><th>Semana</th><th>Acción concreta</th><th>Cómo lo mediré</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Semana 1</td>
+            <td><input type="text" id="u6_plan1_accion" placeholder="¿Qué haré exactamente?"></td>
+            <td><input type="text" id="u6_plan1_medida" placeholder="¿Cómo sabré que lo hice?"></td>
+          </tr>
+          <tr>
+            <td>Semana 2</td>
+            <td><input type="text" id="u6_plan2_accion" placeholder="¿Qué haré exactamente?"></td>
+            <td><input type="text" id="u6_plan2_medida" placeholder="¿Cómo sabré que lo hice?"></td>
+          </tr>
+          <tr>
+            <td>Semana 3</td>
+            <td><input type="text" id="u6_plan3_accion" placeholder="¿Qué haré exactamente?"></td>
+            <td><input type="text" id="u6_plan3_medida" placeholder="¿Cómo sabré que lo hice?"></td>
+          </tr>
+          <tr>
+            <td>Semana 4</td>
+            <td><input type="text" id="u6_plan4_accion" placeholder="¿Qué haré exactamente?"></td>
+            <td><input type="text" id="u6_plan4_medida" placeholder="¿Cómo sabré que lo hice?"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head" onclick="toggle(this)">
+      <i class="ti ti-sparkles" aria-hidden="true"></i>
+      <span class="section-title">Mi cierre del programa</span>
+      <i class="ti ti-chevron-down section-chevron" aria-hidden="true"></i>
+    </div>
+    <div class="section-body">
+      <div class="field"><label>Lo más valioso que me llevo del programa</label><textarea id="u6_valioso" rows="3"></textarea></div>
+      <div class="field"><label>Mi PVU final (versión definitiva para usar hoy)</label><textarea id="u6_pvu_final" rows="4" placeholder="Integra todo lo trabajado en las 6 sesiones..."></textarea></div>
+      <div class="field"><label>El próximo paso que voy a dar esta semana</label><input type="text" id="u6_proximo_paso" placeholder="Algo concreto y fechado..."></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="save-bar">
+  <span class="save-status" id="saveStatus">Guardado automático activado</span>
+  <button class="save-btn" onclick="saveAll()">Guardar ahora</button>
+</div>
+
+</div>
+
+<script>
+const KEY = 'impulso_laboral_guia_v1';
+// ⚠️ REEMPLAZA ESTA URL con la URL de tu Web App de Google Apps Script
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyVInKrSp24DLj-AoEhTUhB-dy_hJ3dMnvohW2AIJU_DibcIB0pAfTV3wjUbh5-JM4gjg/exec';
+let autoSaveTimer = null;
+let currentUnit = 0;
+
+function goTo(n) {
+  document.querySelectorAll('.unit').forEach((u,i) => u.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===n));
+  currentUnit = n;
+  const pct = 16 + n * 16;
+  document.getElementById('progressBar').style.width = pct + '%';
+  window.scrollTo(0,0);
+}
+
+function toggle(head) {
+  const body = head.nextElementSibling;
+  const chev = head.querySelector('.section-chevron');
+  const open = body.classList.toggle('open');
+  chev.classList.toggle('open', open);
+}
+
+function setScale(id, val) {
+  const row = document.getElementById(id);
+  row.querySelectorAll('.scale-btn').forEach((b,i) => b.classList.toggle('sel', i+1===val));
+  const k = id;
+  const data = loadData();
+  data[k] = val;
+  saveData(data);
+  markChanged();
+}
+
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; }
+}
+
+function saveData(d) {
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {}
+}
+
+function markChanged() {
+  document.getElementById('saveStatus').textContent = 'Cambios sin guardar...';
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(saveAll, 2000);
+}
+
+function saveAll() {
+  const data = loadData();
+  document.querySelectorAll('textarea, input[type=text], input[type=checkbox]').forEach(el => {
+    if (!el.id) return;
+    if (el.type === 'checkbox') data[el.id] = el.checked;
+    else data[el.id] = el.value;
+  });
+  saveData(data);
+  const ts = new Date().toLocaleTimeString('es-CL', {hour:'2-digit',minute:'2-digit'});
+  document.getElementById('saveStatus').textContent = 'Guardado localmente a las ' + ts;
+  updateDoneTabs();
+  syncToCloud(data);
+}
+
+function syncToCloud(data) {
+  if (!SCRIPT_URL || SCRIPT_URL === 'PEGA_AQUI_TU_URL') return;
+  if (!data._nombre || data._nombre === 'Mi nombre') return;
+  const statusEl = document.getElementById('saveStatus');
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  }).then(() => {
+    const ts = new Date().toLocaleTimeString('es-CL', {hour:'2-digit',minute:'2-digit'});
+    statusEl.textContent = '☁ Sincronizado a las ' + ts;
+  }).catch(() => {
+    statusEl.textContent = 'Guardado local (sin conexión)';
+  });
+}
+
+function loadAll() {
+  const data = loadData();
+  document.querySelectorAll('textarea, input[type=text], input[type=checkbox]').forEach(el => {
+    if (!el.id || !(el.id in data)) return;
+    if (el.type === 'checkbox') el.checked = data[el.id];
+    else el.value = data[el.id];
+  });
+  const scales = ['mot-pasion','mot-proposito','mot-crecimiento','mot-autonomia','mot-logro','mot-salario','mot-estatus','mot-reconocimiento','mot-seguridad','mot-beneficios'];
+  scales.forEach(k => {
+    if (data[k]) {
+      const row = document.getElementById(k);
+      if (row) row.querySelectorAll('.scale-btn').forEach((b,i) => b.classList.toggle('sel', i+1===data[k]));
+    }
+  });
+  const name = data['_nombre'];
+  if (name) document.getElementById('namePill').textContent = name;
+  else document.getElementById('nameModal').classList.add('open');
+  updateDoneTabs();
+}
+
+function updateDoneTabs() {
+  const data = loadData();
+  const unitFields = [
+    ['u1_top3','u1_descubrimiento','u1_fortalezas','u1_pvu_completa'],
+    ['u2_rol','u2_keywords','u2_brecha'],
+    ['u3_antes1','u3_despues1','u3_titular_nuevo'],
+    ['u4_s1','u4_a1','u4_r1'],
+    ['u5_c1_nombre','u5_mensaje'],
+    ['u6_reencuadre','u6_ancla','u6_proximo_paso'],
+  ];
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    const filled = unitFields[i].some(k => data[k] && data[k].trim && data[k].trim().length > 2);
+    btn.classList.toggle('done', filled);
+  });
+}
+
+function saveName() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) return;
+  document.getElementById('namePill').textContent = name;
+  document.getElementById('nameModal').classList.remove('open');
+  const data = loadData();
+  data['_nombre'] = name;
+  saveData(data);
+}
+
+document.querySelectorAll('textarea, input[type=text]').forEach(el => {
+  el.addEventListener('input', markChanged);
+});
+document.querySelectorAll('input[type=checkbox]').forEach(el => {
+  el.addEventListener('change', () => { saveAll(); });
+});
+document.getElementById('nameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveName();
+});
+
+loadAll();
+</script>
+</html>
